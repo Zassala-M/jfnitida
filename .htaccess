@@ -1,0 +1,28 @@
+# =============================================
+#  JF NÍTIDA — Regras Apache (.htaccess raiz)
+# =============================================
+
+# Bloquear acesso directo ao .env
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bloquear acesso à pasta config/ via browser
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear config/
+    RewriteRule ^config/.*$ - [F,L]
+
+    # Bloquear api/ directamente via browser (só permite fetch/XMLHttpRequest)
+    # Descomente se quiser restringir acesso directo aos endpoints
+    # RewriteCond %{HTTP:X-Requested-With} !^XMLHttpRequest$ [NC]
+    # RewriteRule ^api/.*$ - [F,L]
+</IfModule>
+
+# Desactivar listagem de directorias
+Options -Indexes
+
+# Forçar UTF-8
+AddDefaultCharset UTF-8

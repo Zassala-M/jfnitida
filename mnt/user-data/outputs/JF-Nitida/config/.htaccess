@@ -1,0 +1,3 @@
+# Bloquear todo o acesso directo à pasta config/ via browser
+Order deny,allow
+Deny from all

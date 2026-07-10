@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo — JF NÍTIDA</title>
+  <meta name="description" content="Painel de gestão administrativa do site JF NÍTIDA" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Font Awesome (mesmo do site público) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts (mesmo do site público) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="painel.css" />
+</head>
+
+<body>
+  <!-- ECRÃ DE CARREGAMENTO (visível até verificar sessão) -->
+  <div class="painel_carregando" id="painel_carregando">
+    <div class="painel_carregando_icone">
+      <i class="fa-solid fa-droplet"></i>
+    </div>
+    <p>A verificar sessão...</p>
+  </div>
+
+  <div class="painel_app oculto" id="painel_app">
+
+    <!-- OVERLAY DO MENU MÓVEL -->
+    <div id="painel_overlay" class="painel_overlay" onclick="alternarSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="painel_sidebar" class="painel_sidebar">
+
+      <div class="sidebar_marca">
+        <div class="sidebar_logo_icone">
+          <i class="fa-solid fa-droplet"></i>
+        </div>
+        <div class="sidebar_marca_texto">
+          <span class="sidebar_marca_nome">JF <span>Nítida</span></span>
+          <span class="sidebar_marca_sub">Painel Administrativo</span>
+        </div>
+      </div>
+
+      <nav class="sidebar_menu">
+        <div class="sidebar_rotulo">Menu Principal</div>
+
+        <a class="sidebar_item ativo" data-pagina="painel" onclick="navegarPara('painel')">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Painel</span>
+        </a>
+
+        <a class="sidebar_item" data-pagina="servicos" onclick="navegarPara('servicos')">
+          <i class="fa-solid fa-couch"></i>
+          <span>Serviços &amp; Preços</span>
+        </a>
+
+        <a class="sidebar_item" data-pagina="galeria" onclick="navegarPara('galeria')">
+          <i class="fa-solid fa-images"></i>
+          <span>Galeria</span>
+        </a>
+
+        <a class="sidebar_item" data-pagina="depoimentos" onclick="navegarPara('depoimentos')">
+          <i class="fa-solid fa-star"></i>
+          <span>Depoimentos</span>
+        </a>
+
+        <a class="sidebar_item" data-pagina="faq" onclick="navegarPara('faq')">
+          <i class="fa-solid fa-circle-question"></i>
+          <span>FAQ</span>
+        </a>
+
+        <a class="sidebar_item" data-pagina="mensagens" onclick="navegarPara('mensagens')">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Mensagens</span>
+          <span class="sidebar_badge" id="badge_mensagens"></span>
+        </a>
+
+        <div class="sidebar_rotulo">Sistema</div>
+
+        <a class="sidebar_item" data-pagina="administradores" onclick="navegarPara('administradores')">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Administradores</span>
+          <span class="sidebar_badge" id="badge_nivel"></span>
+        </a>
+
+        <a class="sidebar_item" data-pagina="configuracoes" onclick="navegarPara('configuracoes')">
+          <i class="fa-solid fa-gear"></i>
+          <span>Configurações</span>
+        </a>
+      </nav>
+
+      <div class="sidebar_rodape">
+        <a href="index.php" class="sidebar_ver_site" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          Ver site público
+        </a>
+        <div class="sidebar_utilizador">
+          <div class="sidebar_avatar" id="sidebar_avatar_letra">A</div>
+          <div class="sidebar_utilizador_info">
+            <span class="sidebar_utilizador_nome" id="sidebar_admin_nome">Administrador</span>
+            <span class="sidebar_utilizador_email" id="sidebar_admin_email">admin@jfnitida.pt</span>
+          </div>
+          <button class="btn_logout" id="btn_logout" title="Terminar sessão" aria-label="Terminar sessão">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="painel_principal" id="painel_principal">
+
+      <!-- CABEÇALHO DO PAINEL -->
+      <header class="painel_cabecalho">
+        <button class="cabecalho_toggle" onclick="alternarSidebar()" aria-label="Abrir/fechar menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="cabecalho_direita">
+          <span class="cabecalho_titulo_site">JF NÍTIDA</span>
+          <div class="sidebar_avatar cabecalho_avatar">A</div>
+        </div>
+      </header>
+
+      <!-- CONTEÚDO DAS PÁGINAS -->
+      <div class="painel_conteudo">
+
+        <!-- ==================== PAINEL (DASHBOARD) ==================== -->
+        <div id="pagina-painel" class="pagina ativa">
+          <div class="pagina_cabecalho">
+            <h1>Painel de Controlo</h1>
+            <p>Bem-vindo ao painel administrativo da JF NÍTIDA.</p>
+          </div>
+
+          <!-- Cartões de estatísticas -->
+          <div class="estatisticas_grelha mb_24">
+            <div class="estat_cartao">
+              <div class="estat_info">
+                <span class="estat_rotulo">Serviços</span>
+                <span class="estat_valor" id="estat_servicos">0</span>
+                <span class="estat_desc">Categorias activas</span>
+              </div>
+              <div class="estat_icone estat_icone_primario">
+                <i class="fa-solid fa-couch"></i>
+              </div>
+            </div>
+
+            <div class="estat_cartao">
+              <div class="estat_info">
+                <span class="estat_rotulo">Galeria</span>
+                <span class="estat_valor" id="estat_galeria">0</span>
+                <span class="estat_desc">Imagens publicadas</span>
+              </div>
+              <div class="estat_icone estat_icone_aviso">
+                <i class="fa-solid fa-images"></i>
+              </div>
+            </div>
+
+            <div class="estat_cartao">
+              <div class="estat_info">
+                <span class="estat_rotulo">Depoimentos</span>
+                <span class="estat_valor" id="estat_depoimentos">0</span>
+                <span class="estat_desc">Aprovados e visíveis</span>
+              </div>
+              <div class="estat_icone estat_icone_sucesso">
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+
+            <div class="estat_cartao">
+              <div class="estat_info">
+                <span class="estat_rotulo">Mensagens</span>
+                <span class="estat_valor" id="estat_mensagens">0</span>
+                <span class="estat_desc">Por responder</span>
+              </div>
+              <div class="estat_icone estat_icone_destaque">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linha inferior: actividade recente + mensagens recentes -->
+          <div class="grelha_2 mb_24">
+
+            <div class="cartao">
+              <div class="cartao_cabecalho">
+                <h3 class="cartao_titulo">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                  Actividade Recente
+                </h3>
+              </div>
+              <div class="cartao_conteudo" id="actividade_lista">
+                <!-- preenchido via JS -->
+              </div>
+            </div>
+
+            <div class="cartao">
+              <div class="cartao_cabecalho">
+                <h3 class="cartao_titulo">
+                  <i class="fa-solid fa-envelope-open-text"></i>
+                  Últimas Mensagens
+                </h3>
+              </div>
+              <div class="cartao_conteudo no_pad">
+                <div class="tabela_envolvente">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>Serviço</th>
+                        <th>Data</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody_mensagens_painel"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== SERVIÇOS & PREÇOS ==================== -->
+        <div id="pagina-servicos" class="pagina">
+          <div class="pagina_cabecalho_linha">
+            <div class="pagina_cabecalho">
+              <h1>Serviços &amp; Preços</h1>
+              <p>Gerir categorias e itens de preço apresentados no site.</p>
+            </div>
+            <button class="btn btn_primario" onclick="abrirModalServico()">
+              <i class="fa-solid fa-plus"></i> Novo Item
+            </button>
+          </div>
+
+          <!-- Tabela por categoria -->
+          <div id="servicos_por_categoria">
+            <!-- preenchido via JS -->
+          </div>
+        </div>
+
+        <!-- ==================== GALERIA ==================== -->
+        <div id="pagina-galeria" class="pagina">
+          <div class="pagina_cabecalho_linha">
+            <div class="pagina_cabecalho">
+              <h1>Galeria</h1>
+              <p>Gerir as fotografias dos trabalhos realizados.</p>
+            </div>
+            <button class="btn btn_primario" onclick="abrirModalGaleria()">
+              <i class="fa-solid fa-plus"></i> Nova Imagem
+            </button>
+          </div>
+
+          <!-- Filtros de categoria -->
+          <div class="filtros_galeria mb_24" id="filtros_galeria_admin">
+            <!-- preenchido via JS -->
+          </div>
+
+          <div class="cartao">
+            <div class="cartao_conteudo no_pad">
+              <div class="tabela_envolvente">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Imagem</th>
+                      <th>Ficheiro</th>
+                      <th>Categoria</th>
+                      <th>Destaque</th>
+                      <th>Estado</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody_galeria"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== DEPOIMENTOS ==================== -->
+        <div id="pagina-depoimentos" class="pagina">
+          <div class="pagina_cabecalho_linha">
+            <div class="pagina_cabecalho">
+              <h1>Depoimentos</h1>
+              <p>Aprovar e gerir os testemunhos dos clientes.</p>
+            </div>
+            <button class="btn btn_primario" onclick="abrirModalDepoimento()">
+              <i class="fa-solid fa-plus"></i> Novo Depoimento
+            </button>
+          </div>
+
+          <div class="cartao">
+            <div class="cartao_conteudo no_pad">
+              <div class="tabela_envolvente">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Localização</th>
+                      <th>Avaliação</th>
+                      <th>Destaque</th>
+                      <th>Estado</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody_depoimentos"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== FAQ ==================== -->
+        <div id="pagina-faq" class="pagina">
+          <div class="pagina_cabecalho_linha">
+            <div class="pagina_cabecalho">
+              <h1>Perguntas Frequentes</h1>
+              <p>Gerir as perguntas e respostas exibidas na página inicial.</p>
+            </div>
+            <button class="btn btn_primario" onclick="abrirModalFaq()">
+              <i class="fa-solid fa-plus"></i> Nova Pergunta
+            </button>
+          </div>
+
+          <div class="cartao">
+            <div class="cartao_conteudo no_pad">
+              <div class="tabela_envolvente">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Pergunta</th>
+                      <th>Estado</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody_faq"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== MENSAGENS ==================== -->
+        <div id="pagina-mensagens" class="pagina">
+          <div class="pagina_cabecalho">
+            <h1>Mensagens de Contacto</h1>
+            <p>Mensagens recebidas pelo formulário do site.</p>
+          </div>
+
+          <div class="cartao">
+            <div class="cartao_conteudo no_pad">
+              <div class="tabela_envolvente">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Email</th>
+                      <th>Telefone</th>
+                      <th>Serviço</th>
+                      <th>Data</th>
+                      <th>Estado</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody_mensagens"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ADMINISTRADORES ==================== -->
+        <div id="pagina-administradores" class="pagina">
+          <div class="pagina_cabecalho_linha">
+            <div class="pagina_cabecalho">
+              <h1>Administradores</h1>
+              <p>Gerir contas de acesso ao painel.</p>
+            </div>
+            <button class="btn btn_primario" id="btn_novo_admin" onclick="abrirModalAdmin()">
+              <i class="fa-solid fa-plus"></i> Novo Administrador
+            </button>
+          </div>
+
+          <!-- Aviso para editores -->
+          <div class="cartao aviso_nivel" id="aviso_apenas_superadmin" style="display:none">
+            <div class="cartao_conteudo">
+              <p style="display:flex;align-items:center;gap:8px;color:var(--cor_aviso)">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Apenas super-administradores podem gerir contas.
+              </p>
+            </div>
+          </div>
+
+          <div class="cartao" id="tabela_admins_contentor">
+            <div class="cartao_conteudo no_pad">
+              <div class="tabela_envolvente">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Email</th>
+                      <th>Nível</th>
+                      <th>Último Login</th>
+                      <th>Estado</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody_administradores"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CONFIGURAÇÕES ==================== -->
+        <div id="pagina-configuracoes" class="pagina">
+          <div class="pagina_cabecalho">
+            <h1>Configurações</h1>
+            <p>Informações gerais do site e da empresa.</p>
+          </div>
+
+          <!-- Empresa -->
+          <div class="cartao mb_24">
+            <div class="cartao_cabecalho">
+              <h3 class="cartao_titulo">
+                <i class="fa-solid fa-building"></i>
+                Informações da Empresa
+              </h3>
+            </div>
+            <div class="cartao_conteudo">
+              <div class="form_grelha">
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_nome">Nome da Empresa</label>
+                  <input class="form_campo" id="cfg_nome" type="text" placeholder="JF NÍTIDA" />
+                </div>
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_localizacao">Localização</label>
+                  <input class="form_campo" id="cfg_localizacao" type="text" placeholder="Luanda, Golf 2" />
+                </div>
+              </div>
+              <div class="form_grelha">
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_telefone">Telefone</label>
+                  <input class="form_campo" id="cfg_telefone" type="tel" placeholder="+244 956 430 789" />
+                </div>
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_email">Email</label>
+                  <input class="form_campo" id="cfg_email" type="email" placeholder="jfnitida@gmail.com" />
+                </div>
+              </div>
+              <div class="form_grelha">
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_whatsapp">Número WhatsApp <span class="form_nota">(sem + nem
+                      espaços)</span></label>
+                  <input class="form_campo" id="cfg_whatsapp" type="text" placeholder="244956430789" />
+                </div>
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_facebook">Link do Facebook</label>
+                  <input class="form_campo" id="cfg_facebook" type="url" placeholder="https://facebook.com/..." />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estatísticas da página Sobre -->
+          <div class="cartao mb_24">
+            <div class="cartao_cabecalho">
+              <h3 class="cartao_titulo">
+                <i class="fa-solid fa-chart-simple"></i>
+                Estatísticas (página Sobre)
+              </h3>
+            </div>
+            <div class="cartao_conteudo">
+              <div class="form_grelha form_grelha_3">
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_clientes">Clientes Satisfeitos</label>
+                  <input class="form_campo" id="cfg_clientes" type="text" placeholder="500+" />
+                </div>
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_servicos_realizados">Serviços Realizados</label>
+                  <input class="form_campo" id="cfg_servicos_realizados" type="text" placeholder="1000+" />
+                </div>
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_avaliacao">Avaliação Média</label>
+                  <input class="form_campo" id="cfg_avaliacao" type="text" placeholder="5★" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Textos do Herói (homepage) -->
+          <div class="cartao mb_24">
+            <div class="cartao_cabecalho">
+              <h3 class="cartao_titulo">
+                <i class="fa-solid fa-heading"></i>
+                Textos da Página Inicial (Herói)
+              </h3>
+            </div>
+            <div class="cartao_conteudo">
+              <div class="form_grelha">
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_hero_etiqueta">Etiqueta pequena</label>
+                  <input class="form_campo" id="cfg_hero_etiqueta" type="text" placeholder="SOFÁS IMPECÁVEIS" />
+                </div>
+                <div class="form_grupo">
+                  <label class="form_rotulo" for="cfg_hero_titulo">Título — Palavra em destaque</label>
+                  <input class="form_campo" id="cfg_hero_titulo" type="text" placeholder="transforma" />
+                </div>
+              </div>
+              <div class="form_grupo">
+                <label class="form_rotulo" for="cfg_hero_descricao">Descrição do herói</label>
+                <textarea class="form_area" id="cfg_hero_descricao" rows="3"
+                  placeholder="Serviços profissionais de limpeza..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO -->
+          <div class="cartao mb_24">
+            <div class="cartao_cabecalho">
+              <h3 class="cartao_titulo">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                SEO — Página Inicial
+              </h3>
+            </div>
+            <div class="cartao_conteudo">
+              <div class="form_grupo">
+                <label class="form_rotulo" for="cfg_seo_titulo">Título da página (meta title)</label>
+                <input class="form_campo" id="cfg_seo_titulo" type="text" />
+              </div>
+              <div class="form_grupo">
+                <label class="form_rotulo" for="cfg_seo_descricao">Descrição (meta description)</label>
+                <textarea class="form_area" id="cfg_seo_descricao" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notificações -->
+          <div class="cartao mb_24">
+            <div class="cartao_cabecalho">
+              <h3 class="cartao_titulo">
+                <i class="fa-solid fa-bell"></i>
+                Notificações
+              </h3>
+            </div>
+            <div class="cartao_conteudo">
+              <div class="form_grupo">
+                <label class="form_rotulo" for="cfg_email_notificacao">Email de notificação de novas mensagens</label>
+                <input class="form_campo" id="cfg_email_notificacao" type="email" placeholder="jfnitida@gmail.com" />
+              </div>
+              <div class="linha_switch">
+                <label for="cfg_notificacao_ativa">Enviar email ao receber nova mensagem</label>
+                <label class="switch">
+                  <input type="checkbox" id="cfg_notificacao_ativa" />
+                  <span class="switch_slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex_fim">
+            <button class="btn btn_secundario" onclick="resetarConfig()">
+              <i class="fa-solid fa-rotate-left"></i> Repor
+            </button>
+            <button class="btn btn_primario" onclick="guardarConfig()">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Configurações
+            </button>
+          </div>
+
+        </div>
+        <!-- /pagina-configuracoes -->
+
+      </div><!-- /painel_conteudo -->
+    </div><!-- /painel_principal -->
+  </div><!-- /painel_app -->
+
+
+  <!-- ==================== MODAL FORMULÁRIO ==================== -->
+  <div id="modal_overlay" class="modal_overlay" onclick="if(event.target===this)fecharModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal_titulo">
+      <div class="modal_cabecalho">
+        <h3 id="modal_titulo"></h3>
+        <button class="modal_fechar" onclick="fecharModal()" aria-label="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal_corpo" id="modal_campos">
+        <!-- Campos injectados via JS (DOM API) -->
+      </div>
+      <div class="modal_rodape">
+        <button class="btn btn_contorno" onclick="fecharModal()">Cancelar</button>
+        <button class="btn btn_primario" onclick="window._modalGuardar()">
+          <i class="fa-solid fa-floppy-disk"></i> Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONFIRMAR ==================== -->
+  <div id="confirmar_overlay" class="modal_overlay" onclick="if(event.target===this)fecharConfirmar()">
+    <div class="modal modal_estreito" role="dialog" aria-modal="true" aria-labelledby="confirmar_titulo">
+      <div class="modal_cabecalho">
+        <h3 id="confirmar_titulo"></h3>
+      </div>
+      <div class="modal_corpo">
+        <p id="confirmar_desc" class="texto_suave texto_sm"></p>
+      </div>
+      <div class="modal_rodape">
+        <button class="btn btn_contorno" onclick="fecharConfirmar()">Cancelar</button>
+        <button class="btn btn_primario btn_perigo" onclick="window._confirmarAcao()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="painel_toast" class="painel_toast" role="status" aria-live="polite"></div>
+
+  <script src="painel.js"></script>
+</body>
+
+</html>
